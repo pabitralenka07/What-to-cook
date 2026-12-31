@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://www.themealdb.com data:; connect-src https://www.themealdb.com; frame-src https://www.youtube-nocookie.com;"
+  >
+  <title>Random Meal Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-copy">
+        <h1>Random Meal Generator</h1>
+        <p class="tagline">Discover a new recipe with ingredients, step-by-step instructions, and optional cooking videos.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="get-meal-btn" class="btn btn-primary">
+          Get random meal
+        </button>
+      </div>
+    </header>
+
+    <section id="recent-section" class="recent-section" aria-label="Recent meals" hidden>
+      <h2 class="recent-heading">Recent meals</h2>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+
+    <main id="main-content" class="main-content">
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <div class="error-copy">
+          <strong class="error-label">Error:</strong>
+          <span id="error-message"></span>
+        </div>
+        <button type="button" id="retry-btn" class="btn btn-secondary">
+          Try again
+        </button>
+      </div>
+
+      <section id="meal-region" class="meal-region" aria-live="polite" aria-busy="false">
+        <div id="loading-banner" class="loading-banner" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loading-text">Fetching a random meal…</span>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <h2 class="empty-title">Ready to cook something new?</h2>
+          <p class="empty-description">
+            Click <strong>Get random meal</strong> above to fetch a surprise recipe from TheMealDB.
+          </p>
+        </div>
+
+        <article id="meal-article" class="meal-article" hidden>
+          <header class="meal-header">
+            <h2 id="meal-title" class="meal-title" tabindex="-1"></h2>
+            <ul id="meal-badges" class="meal-badges" aria-label="Meal details"></ul>
+          </header>
+
+          <div class="meal-grid">
+            <div class="meal-left-column">
+              <div class="meal-image-frame">
+                <div id="meal-image-placeholder" class="meal-image-placeholder">
+                  <span id="meal-image-placeholder-text">Loading photo…</span>
+                </div>
+                <img
+                  id="meal-image"
+                  class="meal-image"
+                  alt=""
+                  width="640"
+                  height="480"
+                  hidden
+                >
+              </div>
+
+              <section class="ingredients-panel" aria-labelledby="ingredients-heading">
+                <div class="ingredients-header">
+                  <h3 id="ingredients-heading">Ingredients</h3>
+                  <div class="copy-controls">
+                    <button type="button" id="copy-ingredients-btn" class="btn btn-secondary btn-small">
+                      Copy ingredients
+                    </button>
+                    <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
+                <ul id="ingredients-list" class="ingredients-list"></ul>
+              </section>
+            </div>
+
+            <section class="instructions-panel" aria-labelledby="instructions-heading">
+              <h3 id="instructions-heading">Instructions</h3>
+              <ol id="instructions-list" class="instructions-list"></ol>
+              <p id="instructions-empty" class="muted-note" hidden>No instructions were provided for this meal.</p>
+
+              <p id="source-row" class="source-row" hidden>
+                <a
+                  id="source-link"
+                  class="external-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View original source
+                </a>
+              </p>
+            </section>
+          </div>
+
+          <section id="video-section" class="video-section" aria-labelledby="video-heading" hidden>
+            <div class="video-header">
+              <h3 id="video-heading">Watch video</h3>
+              <p class="video-note">Loads a video from YouTube</p>
+            </div>
+
+            <div id="video-frame-box" class="video-frame-box">
+              <button type="button" id="load-video-btn" class="video-placeholder-btn">
+                <svg class="play-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="currentColor" fill-opacity="0.16"></circle>
+                  <polygon points="10,8 17,12 10,16" fill="currentColor"></polygon>
+                </svg>
+                <span class="video-placeholder-label">Play video</span>
+              </button>
+            </div>
+
+            <p class="video-fallback-row">
+              <a
+                id="youtube-fallback-link"
+                class="external-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open on YouTube
+              </a>
+            </p>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Recipe data provided by TheMealDB. Videos load from YouTube only when you click Play.</p>
+    </footer>
+  </div>
+
+  <script src="meal.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
